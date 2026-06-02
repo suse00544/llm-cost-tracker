@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-cost-tracker"
+version = "0.1.0"
+description = "A lightweight CLI + Python middleware that tracks all your LLM API calls' token usage and costs in a local SQLite database."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "LLM Cost Tracker Contributors" },
+]
+keywords = ["llm", "cost", "tracking", "openai", "anthropic", "gemini", "tokens", "budget"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+google = ["google-generativeai>=0.5"]
+all = ["openai>=1.0", "anthropic>=0.20", "google-generativeai>=0.5"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+llm-cost = "llm_cost_tracker.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/llm-cost-tracker/llm-cost-tracker"
+Repository = "https://github.com/llm-cost-tracker/llm-cost-tracker"
+Issues = "https://github.com/llm-cost-tracker/llm-cost-tracker/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_cost_tracker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
