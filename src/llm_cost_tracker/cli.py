@@ -256,6 +256,44 @@ def status():
 
 
 @cli.command()
+@click.argument("prompt_text")
+@click.option("--tokens", "-t", type=int, default=1000, help="Estimated output tokens.")
+@click.option("--input-tokens", "-i", type=int, default=500, help="Estimated input tokens.")
+def compare(prompt_text: str, tokens: int, input_tokens: int):
+    """Compare estimated costs across models for a given prompt."""
+    from .pricing import PRICING
+
+    click.echo()
+    click.echo(f"  Cost Comparison ({input_tokens} in / {tokens} out tokens)")
+    click.echo(f"  {'=' * 55}")
+    click.echo()
+    click.echo(f"  {'Model':<35} {'Input':>8} {'Output':>8} {'Total':>10}")
+    click.echo(f"  {'-'*35} {'-'*8} {'-'*8} {'-'*10}")
+
+    rows = []
+    for model, prices in PRICING.items():
+        in_cost = input_tokens * prices["input"] / 1_000_000
+        out_cost = tokens * prices["output"] / 1_000_000
+        total = in_cost + out_cost
+        rows.append((model, in_cost, out_cost, total))
+
+    rows.sort(key=lambda x: x[3])
+
+    for model, in_cost, out_cost, total in rows:
+        click.echo(
+            f"  {model:<35} {_fmt_cost(in_cost):>8} {_fmt_cost(out_cost):>8} {_fmt_cost(total):>10}"
+        )
+
+    click.echo()
+    cheapest = rows[0]
+    most_expensive = rows[-1]
+    click.echo(f"  Cheapest: {cheapest[0]} ({_fmt_cost(cheapest[3])})")
+    click.echo(f"  Most expensive: {most_expensive[0]} ({_fmt_cost(most_expensive[3])})")
+    click.echo(f"  Ratio: {most_expensive[3]/cheapest[3]:.0f}x difference")
+    click.echo()
+
+
+@cli.command()
 @click.confirmation_option(prompt="This will delete ALL tracking data. Are you sure?")
 def reset():
     """Clear all tracking data."""

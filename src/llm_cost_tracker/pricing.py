@@ -57,11 +57,29 @@ GOOGLE_PRICING: dict[str, dict[str, float]] = {
     "gemini-1.5-flash": {"input": 0.075, "output": 0.30},
 }
 
+# DeepSeek pricing (per 1M tokens)
+DEEPSEEK_PRICING: dict[str, dict[str, float]] = {
+    "deepseek-chat": {"input": 0.27, "output": 1.10},
+    "deepseek-reasoner": {"input": 0.55, "output": 2.19},
+    "deepseek-coder": {"input": 0.14, "output": 0.28},
+}
+
+# Mistral pricing (per 1M tokens)
+MISTRAL_PRICING: dict[str, dict[str, float]] = {
+    "mistral-large-latest": {"input": 2.00, "output": 6.00},
+    "mistral-medium-latest": {"input": 2.70, "output": 8.10},
+    "mistral-small-latest": {"input": 0.20, "output": 0.60},
+    "codestral-latest": {"input": 0.30, "output": 0.90},
+    "open-mistral-nemo": {"input": 0.15, "output": 0.15},
+}
+
 # Combined pricing table
 PRICING: dict[str, dict[str, float]] = {
     **OPENAI_PRICING,
     **ANTHROPIC_PRICING,
     **GOOGLE_PRICING,
+    **DEEPSEEK_PRICING,
+    **MISTRAL_PRICING,
 }
 
 
